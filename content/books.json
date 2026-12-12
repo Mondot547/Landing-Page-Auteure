@@ -1,0 +1,81 @@
+{
+  "series": [
+    {
+      "id": "conscience",
+      "titre": "La conscience qui se découvre",
+      "accroche": "Suite de « Ce qui observe sans intervenir »"
+    },
+    {
+      "id": "liberte",
+      "titre": "La liberté de rencontrer",
+      "accroche": "Quand la relation devient un chemin vers soi"
+    }
+  ],
+  "livres": [
+    {
+      "id": "ce-qui-observe-sans-intervenir",
+      "titre": "Ce qui observe sans intervenir",
+      "sousTitre": "Du personnage à l’observateur",
+      "serie": null,
+      "tome": null,
+      "statut": "publie",
+      "description": "À partir de situations concrètes, ce livre explore comment l’éducation, les croyances et les expériences façonnent notre manière de percevoir le monde et de nous définir. Il invite à observer ce qui se joue en nous, sans chercher immédiatement à le corriger.",
+      "image": "/images/ce-qui-observe-sans-intervenir.jpg",
+      "largeur": 800,
+      "hauteur": 1135,
+      "notifie": true
+    },
+    {
+      "id": "conscience-tome-1",
+      "titre": "La conscience qui se découvre",
+      "sousTitre": "De la construction de soi à l’observation de l’expérience",
+      "serie": "conscience",
+      "tome": "Tome I",
+      "statut": "en-preparation",
+      "description": "De la construction de soi à l’observation de l’expérience",
+      "image": "/images/la-conscience-tome-1.jpg",
+      "largeur": 800,
+      "hauteur": 1110,
+      "notifie": false
+    },
+    {
+      "id": "conscience-tome-2",
+      "titre": "La conscience qui se découvre",
+      "sousTitre": "De la recherche à l’unité de l’expérience",
+      "serie": "conscience",
+      "tome": "Tome II",
+      "statut": "en-preparation",
+      "description": "De la recherche à l’unité de l’expérience",
+      "image": "/images/la-conscience-tome-2.jpg",
+      "largeur": 800,
+      "hauteur": 1107,
+      "notifie": false
+    },
+    {
+      "id": "liberte-tome-1",
+      "titre": "La liberté de rencontrer",
+      "sousTitre": "Quand la relation devient un chemin vers soi",
+      "serie": "liberte",
+      "tome": "Tome 1 · Se rencontrer soi-même",
+      "statut": "en-preparation",
+      "description": "Éducation, croyances, place dans la famille, solitude et attentes dans la relation",
+      "image": "/images/la-liberte-tome-1.jpg",
+      "largeur": 800,
+      "hauteur": 1141,
+      "notifie": false
+    },
+    {
+      "id": "liberte-tome-2",
+      "titre": "La liberté de rencontrer",
+      "sousTitre": "Quand la relation devient un chemin vers soi",
+      "serie": "liberte",
+      "tome": "Tome 2 · Rencontrer l’autre autrement",
+      "statut": "en-preparation",
+      "description": "Relations amoureuses, amicales, familiales et professionnelles : partager sans se perdre",
+      "image": "/images/la-liberte-tome-2.jpg",
+      "largeur": 800,
+      "hauteur": 1141,
+      "notifie": false
+    }
+  ]
+}
