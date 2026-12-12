@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Figtree } from "next/font/google";
-import { SITE_URL, publies } from "@/lib/books";
+import { SITE_URL, dims, publies } from "@/lib/books";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "Sandra Mondot",
     title: "Sandra Mondot – Écrire pour regarder autrement ce que nous vivons",
     description,
-    images: publies[0] ? [{ url: publies[0].image, width: publies[0].largeur, height: publies[0].hauteur }] : [],
+    images: publies[0] ? [{ url: publies[0].image, ...dims(publies[0]) }] : [],
   },
   twitter: { card: "summary_large_image" },
 };

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { extrait, extraitActif } from "@/lib/books";
 
 export const runtime = "nodejs";
 
@@ -15,7 +16,8 @@ function limite(ip: string) {
   return recent.length > MAX;
 }
 
-const reponse = (message: string, status = 200) => NextResponse.json({ message }, { status });
+const reponse = (message: string, status = 200, extra: Record<string, unknown> = {}) =>
+  NextResponse.json({ message, ...extra }, { status });
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnu";
@@ -57,7 +59,7 @@ export async function POST(req: Request) {
       headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify(
         doubleOptIn
-          ? { email, includeListIds: [listId], templateId, redirectionUrl: `${site}/?abonnement=confirme` }
+          ? { email, includeListIds: [listId], templateId, redirectionUrl: `${site}/merci` }
           : { email, listIds: [listId], updateEnabled: true }
       ),
     }
@@ -75,7 +77,9 @@ export async function POST(req: Request) {
     return reponse(
       doubleOptIn
         ? "Merci. Confirmez votre inscription depuis l’e-mail que vous allez recevoir."
-        : "Merci, vous êtes bien inscrit(e)."
+        : "Merci, vous êtes bien inscrit(e).",
+      200,
+      !doubleOptIn && extraitActif ? { extrait: extrait.fichier } : {}
     );
   }
 

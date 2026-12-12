@@ -8,6 +8,9 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
+  async rewrites() {
+    return [{ source: "/admin", destination: "/admin/index.html" }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

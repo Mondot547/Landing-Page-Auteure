@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Animations from "@/components/Animations";
 import Footer from "@/components/Footer";
 import NewsletterForm from "@/components/NewsletterForm";
-import { AUTEURE, SITE_URL, aVenir, publies, series } from "@/lib/books";
+import { AUTEURE, SITE_URL, aVenir, dims, extrait, extraitActif, publies, series } from "@/lib/books";
 
 export default function Accueil() {
   const vedette = publies[0];
@@ -25,6 +26,7 @@ export default function Accueil() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Animations />
 
       <header className="hero">
         <div className="wrap">
@@ -47,7 +49,7 @@ export default function Accueil() {
               </div>
             </div>
             {vedette && (
-              <Image className="couv" src={vedette.image} width={vedette.largeur} height={vedette.hauteur} priority
+              <Image className="couv" src={vedette.image} {...dims(vedette)} priority
                 sizes="(max-width: 860px) 260px, 340px" alt={`Couverture de « ${vedette.titre} »`} />
             )}
           </div>
@@ -57,8 +59,8 @@ export default function Accueil() {
       <main>
         <section>
           <div className="wrap intro">
-            <h2>Observer, sans chercher à corriger</h2>
-            <div>
+            <h2 data-reveal>Observer, sans chercher à corriger</h2>
+            <div data-reveal data-delay="1">
               <p>Pourquoi certaines émotions reviennent-elles ? Pourquoi reproduisons-nous parfois les mêmes réactions, alors même que nous voudrions agir autrement ?</p>
               <p>Les livres de Sandra Mondot partent de situations concrètes. Ils ne proposent pas de modèle à suivre, mais une invitation à découvrir par soi-même ce qui influence notre regard.</p>
             </div>
@@ -67,8 +69,8 @@ export default function Accueil() {
 
         <section className="livre" id="livre">
           {publies.map((l) => (
-            <div className="wrap livre-grid" key={l.id}>
-              <Image className="couv" src={l.image} width={l.largeur} height={l.hauteur}
+            <div className="wrap livre-grid" key={l.id} data-reveal>
+              <Image className="couv" src={l.image} {...dims(l)}
                 sizes="(max-width: 860px) 260px, 320px" alt={`Couverture de « ${l.titre} »`} />
               <div>
                 <h2>{l.titre}</h2>
@@ -83,6 +85,11 @@ export default function Accueil() {
                     <li>Aborder les relations et les événements avec un regard plus conscient</li>
                   </ul>
                 )}
+                {l.lienAchat && (
+                  <p className="achat">
+                    <a className="btn plein" href={l.lienAchat} target="_blank" rel="noopener noreferrer">Acheter le livre</a>
+                  </p>
+                )}
               </div>
             </div>
           ))}
@@ -96,15 +103,15 @@ export default function Accueil() {
               const tomes = aVenir.filter((l) => l.serie === s.id);
               if (!tomes.length) return null;
               return (
-                <div className="serie" key={s.id}>
+                <div className="serie" key={s.id} data-reveal>
                   <div className="serie-tete">
                     <h3>{s.titre}</h3>
                     <p>{s.accroche}</p>
                   </div>
                   <div className="tomes">
-                    {tomes.map((l) => (
-                      <div className="tome" key={l.id}>
-                        <Image src={l.image} width={l.largeur} height={l.hauteur} sizes="150px"
+                    {tomes.map((l, i) => (
+                      <div className="tome" key={l.id} data-reveal data-delay={i % 2 ? "2" : "1"}>
+                        <Image src={l.image} {...dims(l)} sizes="150px"
                           alt={`Couverture de « ${l.titre} », ${l.tome}`} />
                         <div>
                           <b>{l.tome}</b>
@@ -122,7 +129,7 @@ export default function Accueil() {
 
         <section className="auteure" id="auteure">
           <div className="wrap">
-            <div className="auteure-grid">
+            <div className="auteure-grid" data-reveal>
               <Image className="portrait" src="/images/sandra-mondot.jpg" width={900} height={900}
                 sizes="(max-width: 860px) 320px, 380px" alt={`Portrait de ${AUTEURE.nom}`} />
               <div>
@@ -131,7 +138,7 @@ export default function Accueil() {
                 <p>Son parcours l’a conduite à explorer l’hypnose, les croyances, les émotions et la manière dont chacun construit sa perception de la réalité. Son écriture privilégie les situations vécues et le questionnement.</p>
               </div>
             </div>
-            <p className="citation">
+            <p className="citation" data-reveal data-delay="1">
               « Rien à atteindre. Rien à maintenir. Rien à réussir. Seulement regarder ce qui se vit, au moment où cela se vit. »
               <small>Extrait de « Ce qui observe sans intervenir »</small>
             </p>
@@ -139,9 +146,13 @@ export default function Accueil() {
         </section>
 
         <section className="news" id="newsletter">
-          <div className="wrap">
+          <div className="wrap" data-reveal>
             <h2>Soyez informé de chaque nouveau livre</h2>
-            <p className="lead">Laissez votre adresse e-mail : vous recevrez un message dès qu’un livre est publié sur ce site. Pas d’autre envoi.</p>
+            <p className="lead">
+              {extraitActif
+                ? <>En vous abonnant, recevez gratuitement : {extrait.titre}. Vous serez ensuite prévenu(e) à chaque nouveau livre. Pas d’autre envoi.</>
+                : <>Laissez votre adresse e-mail : vous recevrez un message dès qu’un livre est publié sur ce site. Pas d’autre envoi.</>}
+            </p>
             <NewsletterForm />
           </div>
         </section>

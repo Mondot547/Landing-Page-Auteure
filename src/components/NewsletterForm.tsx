@@ -7,6 +7,7 @@ type Etat = "repos" | "envoi" | "ok" | "erreur";
 export default function NewsletterForm() {
   const [etat, setEtat] = useState<Etat>("repos");
   const [message, setMessage] = useState("");
+  const [lien, setLien] = useState("");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,10 +25,11 @@ export default function NewsletterForm() {
           website: data.get("website"),
         }),
       });
-      const json = (await res.json()) as { message?: string };
+      const json = (await res.json()) as { message?: string; extrait?: string };
       if (!res.ok) throw new Error(json.message || "Une erreur est survenue.");
       setEtat("ok");
       setMessage(json.message || "Merci !");
+      setLien(json.extrait || "");
       form.reset();
     } catch (err) {
       setEtat("erreur");
@@ -36,7 +38,12 @@ export default function NewsletterForm() {
   }
 
   if (etat === "ok") {
-    return <p className="msg ok" role="status">{message}</p>;
+    return (
+      <div role="status">
+        <p className="msg ok">{message}</p>
+        {lien && <p><a className="btn plein" href={lien} download>Télécharger l’extrait</a></p>}
+      </div>
+    );
   }
 
   return (

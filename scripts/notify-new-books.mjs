@@ -28,7 +28,7 @@ function html(l) {
 <h1 style="font-size:28px;font-weight:normal;margin:8px 0">${esc(l.titre)}${l.tome ? " – " + esc(l.tome) : ""}</h1>
 ${l.sousTitre ? `<p style="font-style:italic;margin:0 0 16px;color:#566073">${esc(l.sousTitre)}</p>` : ""}
 <p style="line-height:1.6;color:#566073">${esc(l.description)}</p>
-<p style="margin:28px 0"><a href="${site}/#livre" style="background:#C9A24D;color:#16202E;text-decoration:none;padding:12px 26px;font-family:Arial,sans-serif">Découvrir le livre</a></p></td></tr>
+<p style="margin:28px 0"><a href="${l.lienAchat || site + '/#livre'}" style="background:#C9A24D;color:#16202E;text-decoration:none;padding:12px 26px;font-family:Arial,sans-serif">${l.lienAchat ? "Acheter le livre" : "Découvrir le livre"}</a></p></td></tr>
 <tr><td style="padding:16px;text-align:center;font:12px Arial,sans-serif;color:#566073">Vous recevez cet e-mail car vous êtes inscrit(e) à la newsletter de Sandra Mondot.<br><a href="{{ unsubscribe }}" style="color:#566073">Se désinscrire</a></td></tr>
 </table></td></tr></table></body></html>`;
 }

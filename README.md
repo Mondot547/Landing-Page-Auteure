@@ -29,3 +29,14 @@ Un livre `en-preparation` s'affiche dans « À venir » sans envoyer d'e-mail. L
 - `content/books.json` : tous les livres et séries (source unique du site et des e-mails)
 - `src/app/page.tsx` : la page · `src/app/api/subscribe/route.ts` : inscription
 - `scripts/notify-new-books.mjs` : envoi de l'annonce
+
+## Tableau de bord /admin (gérer les livres sans toucher au code)
+Adresse : `https://votre-site.fr/admin`. On se connecte avec son compte GitHub (celui qui a accès au dépôt) ; chaque enregistrement crée un commit sur `main`, donc le site se met à jour et l'annonce part toute seule.
+Installation, une seule fois :
+1. GitHub > Settings > Developer settings > OAuth Apps > New OAuth App. *Homepage URL* : l'adresse du site. *Authorization callback URL* : `https://votre-site.fr/api/decap/callback`.
+2. Générer un « Client secret ».
+3. Dans Vercel, ajouter `GITHUB_REPO` (compte/nom-du-depot), `GITHUB_OAUTH_ID`, `GITHUB_OAUTH_SECRET`, puis redéployer.
+Le tableau de bord ne fonctionne qu'en ligne (pas sur localhost).
+
+## Extrait offert
+Dans `/admin` > « Extrait offert » : déposer le PDF, cocher « Activer », enregistrer. Le formulaire propose alors l'extrait ; il est donné après confirmation de l'inscription (page `/merci`).

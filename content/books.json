@@ -23,7 +23,8 @@
       "image": "/images/ce-qui-observe-sans-intervenir.jpg",
       "largeur": 800,
       "hauteur": 1135,
-      "notifie": true
+      "notifie": true,
+      "lienAchat": "https://www.amazon.com/dp/B0HP1MPB95"
     },
     {
       "id": "conscience-tome-1",
