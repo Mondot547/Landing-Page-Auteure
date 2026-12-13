@@ -39,11 +39,15 @@ export async function POST(req: Request) {
   if (!EMAIL_RE.test(email) || email.length > 254) return reponse("Adresse e-mail invalide.", 400);
   if (body.consent !== true) return reponse("Merci de cocher la case de consentement.", 400);
 
-  const apiKey = process.env.BREVO_API_KEY;
-  const listId = Number(process.env.BREVO_LIST_ID);
-  const templateId = Number(process.env.BREVO_DOI_TEMPLATE_ID);
+  // On nettoie les valeurs : espaces, guillemets ou texte parasite collés par erreur.
+  const apiKey = (process.env.BREVO_API_KEY || "").trim().replace(/^["']|["']$/g, "");
+  const listId = Number((process.env.BREVO_LIST_ID || "").replace(/[^0-9]/g, ""));
+  const templateId = Number((process.env.BREVO_DOI_TEMPLATE_ID || "").replace(/[^0-9]/g, ""));
   if (!apiKey || !listId) {
-    console.error("BREVO_API_KEY ou BREVO_LIST_ID manquant");
+    console.error(
+      `Configuration Brevo incomplète : BREVO_API_KEY ${apiKey ? "présente" : "ABSENTE"}, ` +
+        `BREVO_LIST_ID ${listId ? "valide" : "ABSENT ou non numérique"}`
+    );
     return reponse("L’inscription est momentanément indisponible.", 503);
   }
 
