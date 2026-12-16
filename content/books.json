@@ -85,6 +85,16 @@
       "titre": "livre test",
       "description": "test de publication",
       "image": "/images/sandra-mondot.jpg"
+    },
+    {
+      "statut": "en-preparation",
+      "notifie": false,
+      "id": "mon-livre-test",
+      "titre": "Livre Test",
+      "sousTitre": "Test",
+      "tome": "Tome 1",
+      "description": "Je fais ce test pour voir si le livre apparaît sur le site",
+      "image": "/images/favicon-sandra-mondot.webp"
     }
   ]
 }
