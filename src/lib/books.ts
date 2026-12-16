@@ -29,4 +29,4 @@ export const extrait = site.extrait as { actif: boolean; titre: string; fichier:
 export const extraitActif = extrait.actif && !!extrait.fichier;
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-export const AUTEURE = { nom: "Sandra Mondot", email: "sandramondot@hotmail.com", tel: "06 63 33 78 34" };
+export const AUTEURE = { nom: "Sandra Mondot", email: "auteure-contact@sandra-mondot.fr" };

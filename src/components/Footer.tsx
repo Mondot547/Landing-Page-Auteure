@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap">
         <span>© {new Date().getFullYear()} {AUTEURE.nom}</span>
         <span>
-          <a href={`mailto:${AUTEURE.email}`}>{AUTEURE.email}</a> · {AUTEURE.tel}
+          <a href={`mailto:${AUTEURE.email}`}>{AUTEURE.email}</a>
         </span>
         <span>
           <Link href="/mentions-legales">Mentions légales</Link> ·{" "}
