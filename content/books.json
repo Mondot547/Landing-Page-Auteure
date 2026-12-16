@@ -77,24 +77,6 @@
       "image": "/images/la-liberte-tome-2.jpg",
       "serie": "liberte",
       "description": "Relations amoureuses, amicales, familiales et professionnelles : partager sans se perdre"
-    },
-    {
-      "statut": "publie",
-      "notifie": false,
-      "id": "test",
-      "titre": "livre test",
-      "description": "test de publication",
-      "image": "/images/sandra-mondot.jpg"
-    },
-    {
-      "statut": "en-preparation",
-      "notifie": false,
-      "id": "mon-livre-test",
-      "titre": "Livre Test",
-      "sousTitre": "Test",
-      "tome": "Tome 1",
-      "description": "Je fais ce test pour voir si le livre apparaît sur le site",
-      "image": "/images/favicon-sandra-mondot.webp"
     }
   ]
 }
